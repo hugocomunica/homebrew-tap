@@ -1,6 +1,6 @@
 cask "activity-switchboard" do
-  version "1.2.0"
-  sha256 "10995bc173c2e0725b8c4c01e3dfb25c1ef066cd8e7d7181505e912265f056d0"
+  version "1.3.0"
+  sha256 "01e83746c370e731921dc51b887a13d04dcdf36a549e079019273fc1ba01a027"
 
   url "https://github.com/hugocomunica/activity-switchboard/releases/download/v#{version}/ActivitySwitchboard-#{version}.dmg"
   name "Activity Switchboard"
@@ -12,8 +12,7 @@ cask "activity-switchboard" do
     strategy :github_latest
   end
 
-  depends_on arch: :arm64
-  depends_on macos: :ventura
+  depends_on macos: :monterey
 
   app "Activity Switchboard.app"
 
@@ -24,11 +23,13 @@ cask "activity-switchboard" do
       delete:    [
         "/Library/LaunchDaemons/app.activityswitchboard.fan.plist",
         "/Library/PrivilegedHelperTools/app.activityswitchboard.fan",
+        "~/Library/LaunchAgents/app.activityswitchboard.login.plist",
       ]
 
   caveats <<~EOS
     The app is not notarized by Apple, so macOS blocks it the first time.
     Open it once, then go to System Settings > Privacy & Security and
-    click "Open Anyway".
+    click "Open Anyway". On macOS 12 it is in System Preferences >
+    Security & Privacy > General.
   EOS
 end
