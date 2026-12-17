@@ -1,6 +1,6 @@
 cask "activity-switchboard" do
-  version "1.4.0"
-  sha256 "147d368d9d5edf3cae9e013b3bcef62919ad3f358bbd57ec6f9b6086f9eca9b2"
+  version "1.5.0"
+  sha256 "bde74a0cfe210aa4b6e75cc68521bc10b8e3c83d6c94885671023f537af0edb6"
 
   url "https://github.com/hugocomunica/activity-switchboard/releases/download/v#{version}/ActivitySwitchboard-#{version}.dmg"
   name "Activity Switchboard"
